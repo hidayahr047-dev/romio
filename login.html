@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk atau Daftar – PonselKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-top wrap">
+    <a class="logo" href="index.html" aria-label="PonselKu beranda">Ponsel<span>Ku</span></a>
+    <a class="auth-top__back" href="index.html">&larr; Kembali ke toko</a>
+  </header>
+
+  <main class="auth wrap">
+
+    <section class="auth__aside" aria-label="Keuntungan akun">
+      <h1>Belanja HP lebih cepat dengan akun PonselKu.</h1>
+      <ul>
+        <li>Pesanan terkirim ke WhatsApp toko dengan nama Anda.</li>
+        <li>Keranjang belanja tetap tersimpan.</li>
+        <li>Gratis, daftar kurang dari satu menit.</li>
+      </ul>
+      <img src="images/hero.svg" alt="" width="640" height="520">
+    </section>
+
+    <section class="auth__panel" aria-label="Formulir akun">
+
+      <div class="tabs" role="tablist" aria-label="Pilih Masuk atau Daftar">
+        <button class="tab" id="tabMasuk" role="tab" type="button" aria-selected="true" aria-controls="formMasuk">Masuk</button>
+        <button class="tab" id="tabDaftar" role="tab" type="button" aria-selected="false" aria-controls="formDaftar">Daftar</button>
+      </div>
+
+      <p class="notice notice--info" id="infoPerlu" hidden>Masuk dulu untuk mengirim pesanan lewat WhatsApp.</p>
+
+      <!-- FORM MASUK -->
+      <form id="formMasuk" role="tabpanel" aria-labelledby="tabMasuk" novalidate>
+        <h2>Masuk ke akun Anda</h2>
+        <p class="notice notice--error" id="galatMasuk" role="alert" hidden></p>
+
+        <div class="field">
+          <label for="masukEmail">Email</label>
+          <input id="masukEmail" name="email" type="email" autocomplete="email" placeholder="contoh@email.com" required>
+          <p class="field__error" id="masukEmailErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="masukSandi">Kata sandi</label>
+          <input id="masukSandi" name="sandi" type="password" autocomplete="current-password" required>
+          <p class="field__error" id="masukSandiErr" hidden></p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" data-tampil="masukSandi"> Tampilkan kata sandi
+        </label>
+
+        <button class="btn btn--blue btn--full btn--lg" type="submit">Masuk</button>
+        <p class="switch">Belum punya akun? <button class="link" type="button" data-ke="daftar">Daftar sekarang</button></p>
+      </form>
+
+      <!-- FORM DAFTAR -->
+      <form id="formDaftar" role="tabpanel" aria-labelledby="tabDaftar" novalidate hidden>
+        <h2>Buat akun baru</h2>
+        <p class="notice notice--error" id="galatDaftar" role="alert" hidden></p>
+        <p class="notice notice--ok" id="suksesDaftar" role="status" hidden>Akun berhasil dibuat. Mengalihkan ke toko…</p>
+
+        <div class="field">
+          <label for="daftarNama">Nama lengkap</label>
+          <input id="daftarNama" name="nama" type="text" autocomplete="name" required>
+          <p class="field__error" id="daftarNamaErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="daftarEmail">Email</label>
+          <input id="daftarEmail" name="email" type="email" autocomplete="email" placeholder="contoh@email.com" required>
+          <p class="field__error" id="daftarEmailErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="daftarSandi">Kata sandi</label>
+          <input id="daftarSandi" name="sandi" type="password" autocomplete="new-password" aria-describedby="petunjukSandi" required>
+          <p class="field__hint" id="petunjukSandi">Minimal 6 karakter.</p>
+          <p class="field__error" id="daftarSandiErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="daftarSandi2">Ulangi kata sandi</label>
+          <input id="daftarSandi2" name="sandi2" type="password" autocomplete="new-password" required>
+          <p class="field__error" id="daftarSandi2Err" hidden></p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" data-tampil="daftarSandi,daftarSandi2"> Tampilkan kata sandi
+        </label>
+
+        <button class="btn btn--blue btn--full btn--lg" type="submit">Daftar</button>
+        <p class="switch">Sudah punya akun? <button class="link" type="button" data-ke="masuk">Masuk</button></p>
+      </form>
+
+      <p class="demo-note">Catatan: ini versi contoh. Data akun disimpan di browser perangkat ini saja, belum memakai server.</p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

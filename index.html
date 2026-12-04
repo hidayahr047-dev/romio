@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PonselKu – Toko HP Terpercaya</title>
+  <meta name="description" content="Beli HP baru bergaransi resmi. Harga jelas, cicilan mudah, kirim ke seluruh Indonesia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="logo" href="#atas" aria-label="PonselKu beranda">Ponsel<span>Ku</span></a>
+
+      <label class="search" for="cari">
+        <span class="sr-only">Cari ponsel</span>
+        <input id="cari" type="search" placeholder="Cari ponsel, contoh: Nova" autocomplete="off">
+      </label>
+
+      <div class="akun" id="akun"></div>
+
+      <button class="cart-btn" id="btnKeranjang" aria-label="Buka keranjang">
+        Keranjang
+        <span class="cart-btn__count" id="jumlahKeranjang">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="atas">
+
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <div class="hero__text">
+          <h1>HP baru, garansi resmi, harga yang jelas.</h1>
+          <p>Pilih dari 8 ponsel terbaru. Bayar tunai atau cicilan 0%, dikirim ke seluruh Indonesia.</p>
+          <div class="hero__actions">
+            <a class="btn btn--sun" href="#katalog">Lihat semua ponsel</a>
+            <a class="btn btn--ghost" href="#info">Cara belanja</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <img src="images/hero.svg" alt="Tiga ponsel pilihan dari PonselKu" width="640" height="520">
+          <div class="sticker" aria-hidden="true">
+            <small>mulai dari</small>
+            <strong>Rp1,4 jt</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="katalog">
+      <div class="wrap">
+        <div class="catalog__head">
+          <h2>Katalog ponsel</h2>
+          <div class="controls">
+            <div class="chips" id="filterMerek" role="group" aria-label="Filter merek"></div>
+            <label class="sort">
+              <span class="sr-only">Urutkan</span>
+              <select id="urutkan">
+                <option value="populer">Paling diminati</option>
+                <option value="murah">Harga terendah</option>
+                <option value="mahal">Harga tertinggi</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="result-info" id="infoHasil" aria-live="polite"></p>
+        <div class="grid" id="daftarProduk"></div>
+        <p class="empty" id="kosong" hidden>Tidak ada ponsel yang cocok. Coba kata kunci lain atau pilih merek “Semua”.</p>
+      </div>
+    </section>
+
+    <section class="info" id="info">
+      <div class="wrap info__list">
+        <div>
+          <h3>Garansi resmi 1 tahun</h3>
+          <p>Semua unit baru, segel, dan bergaransi distributor.</p>
+        </div>
+        <div>
+          <h3>Cicilan 0%</h3>
+          <p>Tersedia untuk kartu kredit dan paylater, tenor 3–12 bulan.</p>
+        </div>
+        <div>
+          <h3>Kirim di hari yang sama</h3>
+          <p>Pesanan sebelum jam 15.00 diproses hari itu juga.</p>
+        </div>
+        <div>
+          <h3>Tukar tambah</h3>
+          <p>Bawa HP lama, harganya kami potong dari pembelian baru.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <strong class="logo logo--small">Ponsel<span>Ku</span></strong>
+        <p>Jl. Contoh No. 12, Indonesia<br>Buka setiap hari, 09.00–21.00</p>
+      </div>
+      <p>Pesan lewat WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">0812-3456-7890</a></p>
+    </div>
+    <p class="wrap copy">© <span id="tahun"></span> PonselKu. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- Keranjang -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer__head">
+      <h2>Keranjang</h2>
+      <button class="icon-btn" id="tutupKeranjang" aria-label="Tutup keranjang">&times;</button>
+    </div>
+    <div class="drawer__body" id="isiKeranjang"></div>
+    <div class="drawer__foot">
+      <div class="total"><span>Total</span><strong id="totalHarga">Rp0</strong></div>
+      <a class="btn btn--blue btn--full" id="btnWA" href="#" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+      <button class="link-btn" id="kosongkan">Kosongkan keranjang</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

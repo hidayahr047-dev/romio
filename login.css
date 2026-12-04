@@ -1,0 +1,83 @@
+/* ===== Halaman Masuk / Daftar ===== */
+.auth-page { background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; }
+
+.auth-top { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+.auth-top__back { font-weight: 700; text-decoration: none; color: var(--blue); }
+.auth-top__back:hover { text-decoration: underline; }
+
+.auth {
+  flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  margin-bottom: 40px; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--line); background: #fff;
+  box-shadow: 0 20px 50px rgba(16, 26, 51, .1);
+}
+
+/* Sisi kiri */
+.auth__aside {
+  display: flex; flex-direction: column; gap: 20px; padding: 44px 40px 0;
+  background: var(--ink); color: #fff; overflow: hidden;
+}
+.auth__aside h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.02em; }
+.auth__aside ul { margin: 0; padding-left: 20px; color: #c8d0e4; display: grid; gap: 8px; }
+.auth__aside img { margin-top: auto; width: 100%; max-width: 420px; align-self: center; }
+
+/* Sisi kanan */
+.auth__panel { padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+.auth__panel h2 { font-size: 1.7rem; letter-spacing: -.02em; }
+
+/* Tab */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); padding: 5px; border-radius: 999px; }
+.tab {
+  border: 0; background: none; cursor: pointer; padding: 12px; border-radius: 999px;
+  font-weight: 700; font-size: 1rem; color: var(--muted);
+}
+.tab[aria-selected="true"] { background: var(--blue); color: #fff; }
+.tab[aria-selected="false"]:hover { color: var(--ink); }
+
+/* Form */
+form { display: flex; flex-direction: column; gap: 18px; }
+form[hidden] { display: none; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 700; font-size: 1rem; }
+.field input {
+  height: 50px; padding: 0 16px; font-size: 1rem; background: #fff;
+  border: 2px solid var(--line); border-radius: 12px;
+}
+.field input:hover { border-color: #aeb8cc; }
+.field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(36, 71, 245, .18); }
+.field input[aria-invalid="true"] { border-color: var(--danger); }
+.field__hint { font-size: .9rem; color: var(--muted); }
+.field__error { font-size: .92rem; font-weight: 700; color: var(--danger); }
+.field__error[hidden] { display: none; }
+
+.check { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: .98rem; }
+.check input { width: 20px; height: 20px; accent-color: var(--blue); cursor: pointer; }
+
+.btn--lg { padding: 16px 22px; font-size: 1.05rem; border-radius: 14px; }
+
+.switch { text-align: center; color: var(--muted); }
+.link {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--blue); font-weight: 700; text-decoration: underline;
+}
+
+/* Pesan */
+.notice { padding: 12px 16px; border-radius: 12px; font-weight: 500; border-left: 5px solid; }
+.notice[hidden] { display: none; }
+.notice--error { background: #fdecea; border-color: var(--danger); color: #7d1d10; }
+.notice--ok { background: #e6f6ec; border-color: #1f8a4c; color: #0f5a2f; }
+.notice--info { background: #fff6d9; border-color: var(--sun); color: #5a4300; }
+
+.demo-note { font-size: .85rem; color: var(--muted); margin-top: auto; padding-top: 8px; }
+
+/* Responsif */
+@media (max-width: 860px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth__aside { padding: 28px 24px 0; }
+  .auth__aside img { max-width: 300px; }
+  .auth__aside ul { display: none; }
+  .auth__panel { padding: 28px 22px; }
+}
+@media (max-width: 600px) {
+  .auth { border-radius: 14px; }
+}
